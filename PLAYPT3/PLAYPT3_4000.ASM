@@ -3,14 +3,6 @@
 ;(C)2004,2007 S.V.BULBA <VOROBEY@MAIL.KHSTU.RU>
 ;HTTP://BULBA.UNTERGRUND.NET (HTTP://BULBA.AT.KZ)
 ;-------------------------------------------------
-;Anpassung für AC1 mit 4 MHz CPU-Takt (05/2022):
-;* HL-Registerwert bei der VDIP-Initialisierung
-;  auf 600h gesetzt
-;* CTC Kanäle K0+K1 kaskadiert und Nutzung des 
-;  Quarzes 3,57954 MHz für den Interrupt
-;* Definition Q358=1 bei Nutzung des Quarzes auf
-;  der Sound-Leiterplatte
-;-------------------------------------------------
 ;ANPASSUNG FÜR AC1: WERO 03/2018
 ;* USB-TREIBER FÜR LADEN DER SONGS
 ;* Farbfähig mit Farbkarte
@@ -20,6 +12,17 @@
 ;* PLAYER (NACH BULBA) ALS INCLUDE
 ;* SPIELZEITBESTIMMUNG (NACH BULBA)
 ;* EINFACHE SPEKTRUMANZEIGE WIE IM SOUNDTRACKER 1.X
+;-------------------------------------------------
+;Anpassungen für AC1-2010 und picoAC1:
+;27.05.2022 und 07.12.2026
+;https://github.com/friedertonn/Sound-Programme
+;* HL-Registerwert bei der VDIP-Initialisierung
+;  auf 1600h gesetzt (8 MHz CPU-Takt)
+;* CTC Kanäle K0+K1 kaskadiert und Nutzung des 
+;  Quarzes 3,57954 MHz für den Interrupt
+;* Definition Q358=1 bei Nutzung des Quarzes auf
+;  der Sound-Leiterplatte
+;* IM 2 eingeschaltet, wegen AC1-Monitor V3.1
 ;-------------------------------------------------
 ;ASSEMBLER: ASIDE 
 ;#################################################
@@ -135,6 +138,7 @@ COLOR:  DEFB    0               ;akt.Farbbyte
 ;-----------------------------------------------
 START0: LD      A,HI PROGR      ;20h
         LD      I,A             ;IV-Säule verbiegen
+        IM      2
         LD      SP,KAT-1        ;Stack: < 1fff
         call    config          ;Testen Farbkarte/Zeichensatz
 
@@ -1363,7 +1367,7 @@ SETPIO:;PROGRAMMIEREN USB-PIO
         IN      A,(USBPIO)
         LD      A,0C4H
         OUT     (USBPIO+1),A
-SETP_1: LD      HL,600H         ;2MHz-->200H WARTEZEIT
+SETP_1: LD      HL,1600H        ;ehem. 2MHz-->200H WARTEZEIT
 SETP_2: IN      A,(USBPIO+1)
         RRCA
         JR      C,SETP_3        ;FERTIG

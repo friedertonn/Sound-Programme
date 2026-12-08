@@ -10,15 +10,15 @@ Auf der Website [sites.google.com/view/robotron](https://sites.google.com/view/r
 
 Der zugehörige Diskussionsthread zum Aufbau der Soundkarte befindet sich im [Robotrontechnik-Forum (Thread #14846)](https://www.robotrontechnik.de/html/forum/thwb/showtopic.php?threadid=14846).
 
-Das Leiterplattenlayout wurde modifiziert, sodass die Soundkarte am AC1-2010 und am picoAC1 betrieben werden kann.
+Das Leiterplattenlayout wurde modifiziert, sodass die Soundkarte an der Rückverdrahtung des AC1-2010 betrieben werden kann.
 
 ## Funktionsweise
 
 Herzstück der Soundkarte ist der Soundchip AY-3-8910, der in den 1980er-Jahren unter anderem in Heimcomputern wie dem Sinclair ZX Spectrum zum Einsatz kam.
 
-Für die zeitgesteuerte Ausgabe der Sounddaten wird eine Z80-CTC verwendet, die im Interruptbetrieb arbeitet. Dadurch wird der Soundchip alle 20 ms mit neuen Sounddaten versorgt. Die Aktualisierungsfrequenz beträgt damit 50 Hz.
+Für die zeitgesteuerte Ausgabe der Sounddaten wird eine Z80-CTC verwendet, die im Interruptbetrieb arbeitet. Dadurch wird der Soundchip alle 20 ms mit neuen Sounddaten versorgt.
 
-In der ursprünglichen Software wird die CTC über die I/O-Adresse `0x00` angesprochen. Die Interruptfrequenz wird dabei aus dem CPU-Takt abgeleitet.
+In der ursprünglichen Software wird die CTC über die I/O-Adresse `0x00` angesprochen. Die Interruptfrequenz wird aus dem CPU-Takt abgeleitet.
 
 ## Anpassungen für AC1-2010 und picoAC1
 
@@ -38,7 +38,8 @@ Damit ergibt sich folgende Gesamtteilung:
 
 Der Interrupt wird somit unabhängig vom eingestellten CPU-Takt des AC1-2010 bzw. picoAC1 mit einer Frequenz von 50 Hz erzeugt.
 
-Bei den PT3- und STC-Playern muss außerdem die Initialisierung des VDIP1-Moduls an den jeweils verwendeten CPU-Takt angepasst werden. Dadurch wird sichergestellt, dass der USB-Stick korrekt initialisiert werden kann.
+Bei den PT3- und STC-Playern muss außerdem die Initialisierung des VDIP1-Moduls an den jeweils verwendeten CPU-Takt angepasst werden. 
+Dadurch wird die korrekte Initialisierung des USB-Sticks sichergestellt.
 
 ## Durchgeführte Änderungen
 
@@ -52,4 +53,4 @@ Folgende Anpassungen wurden an der Sound-Software vorgenommen:
 
 Zum Erzeugen der Binärdateien aus den Assembler-Quelldateien wird der **ASIDE-Assembler** benötigt.
 
-Zum Testen der Interruptfähigkeit sowie der korrekten IEI/IEO-Verschaltung der Z80-CTC befindet sich im Verzeichnis `CTCTEST` ein entsprechendes Programm.
+Zum Testen der Interruptfähigkeit sowie der korrekten IEI/IEO-Verschaltung der Z80-CTC befindet sich im Unterverzeichnis `CTCTEST` ein entsprechendes Programm.

@@ -35,7 +35,7 @@
 00000h                                                           ;27.05.2022
 00000h                                                           ;Anpassung für AC1-2010 mit 4 MHz CPU-Takt:
 00000h                                                           ;* HL-Registerwert bei der VDIP-Initialisierung
-00000h                                                           ;  auf 600h gesetzt
+00000h                                                           ;  auf 1600h gesetzt
 00000h                                                           ;* CTC Kanäle K0+K1 kaskadiert und Nutzung des 
 00000h                                                           ;  Quarzes 3,57954 MHz für den Interrupt
 00000h                                                           ;* Definition Q358=1 bei Nutzung des Quarzes auf
@@ -1600,7 +1600,7 @@
 00D0Eh DBFC                             IN        A,(USBPIO)
 00D10h 3EC4                             LD        A,0C4H
 00D12h D3FD                             OUT       (USBPIO+1),A
-00D14h 210006     SETP_1:               LD        HL,600H        ;0200H  ;WARTEZEIT
+00D14h 210016     SETP_1:               LD        HL,1600H       ;ehem. 2MHz-->200H WARTEZEIT
 00D17h DBFD       SETP_2:               IN        A,(USBPIO+1)
 00D19h 0F                               RRCA      
 00D1Ah 3805                             JR        C,SETP_3       ;FERTIG

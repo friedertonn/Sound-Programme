@@ -35,7 +35,7 @@
 ;27.05.2022
 ;Anpassung für AC1-2010 mit 4 MHz CPU-Takt:
 ;* HL-Registerwert bei der VDIP-Initialisierung
-;  auf 600h gesetzt
+;  auf 1600h gesetzt
 ;* CTC Kanäle K0+K1 kaskadiert und Nutzung des 
 ;  Quarzes 3,57954 MHz für den Interrupt
 ;* Definition Q358=1 bei Nutzung des Quarzes auf
@@ -908,7 +908,7 @@ SETPIO:;PROGRAMMIEREN USB-PIO
         IN      A,(USBPIO)
         LD      A,0C4H
         OUT     (USBPIO+1),A
-SETP_1: LD      HL,600H           ;0200H  ;WARTEZEIT
+SETP_1: LD      HL,1600H          ;ehem. 2MHz-->200H WARTEZEIT
 SETP_2: IN      A,(USBPIO+1)
         RRCA
         JR      C,SETP_3          ;FERTIG

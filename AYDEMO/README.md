@@ -5,7 +5,7 @@
 Das Programm AYDEMO.Z80 ist ein Testprogramm für Soundkarte.
 AYDEMO wird im AC1-Monitor mit `J2000` oder dem Kennbuchstaben `a` gestartet.
 Im Gegensatz zu den anderen Soundprogrammen wird keine USB-Karte benötigt.
-Die für den Test des integrierten STC-Players benötigte Sounddatei ist im Programmcode integriert.
+Die für den Test des STC-Players benötigte Sounddatei ist bereits im Programmcode enthalten.
 
 Folgende Änderungen am Programmcode sind in der aktuellen Version enthalten:
 

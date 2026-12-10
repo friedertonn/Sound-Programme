@@ -12,6 +12,7 @@ version:    EQU  1              ;CTC auf Soundkarte
 ;* Definition Q358=1 bei Nutzung des Quarzes auf
 ;  der Sound-Leiterplatte
 ;* Änderungen in der ISR-Routine bei der Int.-Annahme
+;* IM 2 eingeschaltet, wegen AC1-Monitor V3.1
 ;-------------------------------------------------
 ;AC1-Monitor spezifisch--------------------------
 BWS:    EQU     17FFh           ;links oben, rückwärts
@@ -44,6 +45,7 @@ ORG     PROGR                   ;Programmanfang
         DEFB    0,9,"a",0Dh     ;Startrahmen, Kennbuchstabe a
         LD      A,HI PROGR      ;20h
         LD      I,A             ;IV-Säule verbiegen
+        IM      2
         LD      SP,PROGR        ;Stack: < 2000
         JP      START
 ;-------------------------------------------------

@@ -9,12 +9,13 @@
 00000h                                                           ;VERSION 1.3:
 00000h                                                           ;Anpassung für AC1-2010 mit 4 MHz CPU-Takt (05/2022):
 00000h                                                           ;* HL-Registerwert bei der VDIP-Initialisierung
-00000h                                                           ;  auf 600h gesetzt
+00000h                                                           ;  auf 1600h gesetzt
 00000h                                                           ;* CTC Kanäle K0+K1 kaskadiert und Nutzung des 
 00000h                                                           ;  Quarzes 3,57954 MHz für den Interrupt
 00000h                                                           ;* Definition Q358=1 bei Nutzung des Quarzes auf
 00000h                                                           ;  der Sound-Leiterplatte
 00000h                                                           ;* Änderungen in der ISR-Routine bei der Int.-Annahme
+00000h                                                           ;* IM 2 eingeschaltet, wegen AC1-Monitor V3.1
 00000h                                                           ;-------------------------------------------------
 00000h                                                           ;MONITOR- UND SPEICHERBEZÜGE----------------------
 00000h            MS30:                 EQU       07EBH          ;UP PAUSE
@@ -53,10 +54,11 @@
 02000h 0009780D                         DEFB      0,9,"x",0DH    ;Startrahmen, Kennbuchstabe a
 02004h 3E20                             LD        A,HI PROGR     ;20h
 02006h ED47                             LD        I,A            ;IV-Säule verbiegen
-02008h 310020                           LD        SP,PROGR       ;Stack: < 2000
-0200Bh C36A25                           JP        START0
-0200Eh                                                           ;-------------------------------------------------
-0200Eh 0000                             ORG       CTCINT         ;8 Bytes für IV CTC
+02008h ED5E                             IM        2
+0200Ah 310020                           LD        SP,PROGR       ;Stack: < 2000
+0200Dh C36A25                           JP        START0
+02010h                                                           ;-------------------------------------------------
+02010h                                  ORG       CTCINT         ;8 Bytes für IV CTC
 02010h                                                           ;-------------------------------------------------
 02010h 0000000000                       ORG       WORK           ;Raum für Arbeitszellen
 02018h 0000000000                       DEFS      128
@@ -1356,7 +1358,7 @@
 02B20h DBFC                             IN        A,(USBPIO)
 02B22h 3EC4                             LD        A,0C4H
 02B24h D3FD                             OUT       (USBPIO+1),A
-02B26h 210006     SETP_1:               LD        HL,600H        ;2MHz-->200H WARTEZEIT
+02B26h 210016     SETP_1:               LD        HL,1600H       ;ehem. 2MHz-->200H WARTEZEIT
 02B29h DBFD       SETP_2:               IN        A,(USBPIO+1)
 02B2Bh 0F                               RRCA      
 02B2Ch 3805                             JR        C,SETP_3       ;fertig

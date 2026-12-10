@@ -33,4 +33,5 @@ Folgende Funktionen der Z80-CTC werden geprüft:
 
 Wenn alle Tests erfolgreich durchlaufen werden, sind die Konfiguration der Soundkarte sowie die IEI/IEO-Verschaltung korrekt.
 Falls ein Test fehlschlägt, wird das Programm beendet und eine entsprechende Fehlermeldung auf dem Bildschirm ausgegeben.
-Das Programm kann auch zum Testen von Z80-CTCs mit beliebiger I/O-Adresse eingesetzt werden. Abhängig von der Verschaltung der Kanäle werden dabei alle Tests oder nur ein Teil davon erfolgreich durchlaufen.
+Das Programm kann auch zum Testen von Z80-CTCs mit beliebiger I/O-Adresse eingesetzt werden.
+Abhängig von der Verschaltung der Kanäle werden dabei alle Tests oder nur ein Teil davon erfolgreich durchlaufen.

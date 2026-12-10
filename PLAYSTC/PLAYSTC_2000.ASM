@@ -9,12 +9,13 @@ version:    EQU  1              ;CTC auf Soundkarte
 ;VERSION 1.3:
 ;Anpassung für AC1-2010 mit 4 MHz CPU-Takt (05/2022):
 ;* HL-Registerwert bei der VDIP-Initialisierung
-;  auf 600h gesetzt
+;  auf 1600h gesetzt
 ;* CTC Kanäle K0+K1 kaskadiert und Nutzung des 
 ;  Quarzes 3,57954 MHz für den Interrupt
 ;* Definition Q358=1 bei Nutzung des Quarzes auf
 ;  der Sound-Leiterplatte
 ;* Änderungen in der ISR-Routine bei der Int.-Annahme
+;* IM 2 eingeschaltet, wegen AC1-Monitor V3.1
 ;-------------------------------------------------
 ;MONITOR- UND SPEICHERBEZÜGE----------------------
 MS30:   EQU     07EBH           ;UP PAUSE
@@ -53,6 +54,7 @@ ORG     PROGR                   ;Programmanfang
         DEFB    0,9,"x",0Dh     ;Startrahmen, Kennbuchstabe a
         LD      A,HI PROGR      ;20h
         LD      I,A             ;IV-Säule verbiegen
+        IM      2
         LD      SP,PROGR        ;Stack: < 2000
         JP      START0
 ;-------------------------------------------------
@@ -664,7 +666,7 @@ SETP_0:;Programmieren USB-PIO
         IN      A,(USBPIO)
         LD      A,0C4h
         OUT     (USBPIO+1),A
-SETP_1: LD      HL,600H         ;2MHz-->200H WARTEZEIT
+SETP_1: LD      HL,1600H        ;ehem. 2MHz-->200H WARTEZEIT
 SETP_2: IN      A,(USBPIO+1)
         RRCA
         JR      C,SETP_3        ;fertig
